@@ -15,16 +15,20 @@ import { Route as DealsRouteImport } from './routes/deals'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as MeRouteImport } from './routes/me'
 import { Route as MenuRouteImport } from './routes/menu'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as StaffRouteImport } from './routes/staff'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as OrderIdRouteImport } from './routes/order.$id'
 import { Route as StaffIndexRouteImport } from './routes/staff.index'
 import { Route as StaffAuditRouteImport } from './routes/staff.audit'
+import { Route as StaffBulkPricingRouteImport } from './routes/staff.bulk-pricing'
 import { Route as StaffDiscountsRouteImport } from './routes/staff.discounts'
 import { Route as StaffMenuRouteImport } from './routes/staff.menu'
 import { Route as StaffMessagesRouteImport } from './routes/staff.messages'
 import { Route as StaffOrdersRouteImport } from './routes/staff.orders'
 import { Route as StaffPandaRouteImport } from './routes/staff.panda'
 import { Route as StaffPriorityRouteImport } from './routes/staff.priority'
+import { Route as StaffTipsRouteImport } from './routes/staff.tips'
 import { Route as StaffUsersRouteImport } from './routes/staff.users'
 
 const IndexRoute = IndexRouteImport.update({
@@ -57,9 +61,19 @@ const MenuRoute = MenuRouteImport.update({
   path: '/menu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StaffRoute = StaffRouteImport.update({
   id: '/staff',
   path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrderIdRoute = OrderIdRouteImport.update({
@@ -75,6 +89,11 @@ const StaffIndexRoute = StaffIndexRouteImport.update({
 const StaffAuditRoute = StaffAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
+  getParentRoute: () => StaffRoute,
+} as any)
+const StaffBulkPricingRoute = StaffBulkPricingRouteImport.update({
+  id: '/bulk-pricing',
+  path: '/bulk-pricing',
   getParentRoute: () => StaffRoute,
 } as any)
 const StaffDiscountsRoute = StaffDiscountsRouteImport.update({
@@ -107,6 +126,11 @@ const StaffPriorityRoute = StaffPriorityRouteImport.update({
   path: '/priority',
   getParentRoute: () => StaffRoute,
 } as any)
+const StaffTipsRoute = StaffTipsRouteImport.update({
+  id: '/tips',
+  path: '/tips',
+  getParentRoute: () => StaffRoute,
+} as any)
 const StaffUsersRoute = StaffUsersRouteImport.update({
   id: '/users',
   path: '/users',
@@ -120,15 +144,19 @@ export interface FileRoutesByFullPath {
   '/history': typeof HistoryRoute
   '/me': typeof MeRoute
   '/menu': typeof MenuRoute
+  '/privacy': typeof PrivacyRoute
   '/staff': typeof StaffRouteWithChildren
+  '/terms': typeof TermsRoute
   '/order/$id': typeof OrderIdRoute
   '/staff/audit': typeof StaffAuditRoute
+  '/staff/bulk-pricing': typeof StaffBulkPricingRoute
   '/staff/discounts': typeof StaffDiscountsRoute
   '/staff/menu': typeof StaffMenuRoute
   '/staff/messages': typeof StaffMessagesRoute
   '/staff/orders': typeof StaffOrdersRoute
   '/staff/panda': typeof StaffPandaRoute
   '/staff/priority': typeof StaffPriorityRoute
+  '/staff/tips': typeof StaffTipsRoute
   '/staff/users': typeof StaffUsersRoute
   '/staff/': typeof StaffIndexRoute
 }
@@ -139,14 +167,18 @@ export interface FileRoutesByTo {
   '/history': typeof HistoryRoute
   '/me': typeof MeRoute
   '/menu': typeof MenuRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/order/$id': typeof OrderIdRoute
   '/staff/audit': typeof StaffAuditRoute
+  '/staff/bulk-pricing': typeof StaffBulkPricingRoute
   '/staff/discounts': typeof StaffDiscountsRoute
   '/staff/menu': typeof StaffMenuRoute
   '/staff/messages': typeof StaffMessagesRoute
   '/staff/orders': typeof StaffOrdersRoute
   '/staff/panda': typeof StaffPandaRoute
   '/staff/priority': typeof StaffPriorityRoute
+  '/staff/tips': typeof StaffTipsRoute
   '/staff/users': typeof StaffUsersRoute
   '/staff': typeof StaffIndexRoute
 }
@@ -158,15 +190,19 @@ export interface FileRoutesById {
   '/history': typeof HistoryRoute
   '/me': typeof MeRoute
   '/menu': typeof MenuRoute
+  '/privacy': typeof PrivacyRoute
   '/staff': typeof StaffRouteWithChildren
+  '/terms': typeof TermsRoute
   '/order/$id': typeof OrderIdRoute
   '/staff/audit': typeof StaffAuditRoute
+  '/staff/bulk-pricing': typeof StaffBulkPricingRoute
   '/staff/discounts': typeof StaffDiscountsRoute
   '/staff/menu': typeof StaffMenuRoute
   '/staff/messages': typeof StaffMessagesRoute
   '/staff/orders': typeof StaffOrdersRoute
   '/staff/panda': typeof StaffPandaRoute
   '/staff/priority': typeof StaffPriorityRoute
+  '/staff/tips': typeof StaffTipsRoute
   '/staff/users': typeof StaffUsersRoute
   '/staff/': typeof StaffIndexRoute
 }
@@ -179,15 +215,19 @@ export interface FileRouteTypes {
     | '/history'
     | '/me'
     | '/menu'
+    | '/privacy'
     | '/staff'
+    | '/terms'
     | '/order/$id'
     | '/staff/audit'
+    | '/staff/bulk-pricing'
     | '/staff/discounts'
     | '/staff/menu'
     | '/staff/messages'
     | '/staff/orders'
     | '/staff/panda'
     | '/staff/priority'
+    | '/staff/tips'
     | '/staff/users'
     | '/staff/'
   fileRoutesByTo: FileRoutesByTo
@@ -198,14 +238,18 @@ export interface FileRouteTypes {
     | '/history'
     | '/me'
     | '/menu'
+    | '/privacy'
+    | '/terms'
     | '/order/$id'
     | '/staff/audit'
+    | '/staff/bulk-pricing'
     | '/staff/discounts'
     | '/staff/menu'
     | '/staff/messages'
     | '/staff/orders'
     | '/staff/panda'
     | '/staff/priority'
+    | '/staff/tips'
     | '/staff/users'
     | '/staff'
   id:
@@ -216,15 +260,19 @@ export interface FileRouteTypes {
     | '/history'
     | '/me'
     | '/menu'
+    | '/privacy'
     | '/staff'
+    | '/terms'
     | '/order/$id'
     | '/staff/audit'
+    | '/staff/bulk-pricing'
     | '/staff/discounts'
     | '/staff/menu'
     | '/staff/messages'
     | '/staff/orders'
     | '/staff/panda'
     | '/staff/priority'
+    | '/staff/tips'
     | '/staff/users'
     | '/staff/'
   fileRoutesById: FileRoutesById
@@ -236,7 +284,9 @@ export interface RootRouteChildren {
   HistoryRoute: typeof HistoryRoute
   MeRoute: typeof MeRoute
   MenuRoute: typeof MenuRoute
+  PrivacyRoute: typeof PrivacyRoute
   StaffRoute: typeof StaffRouteWithChildren
+  TermsRoute: typeof TermsRoute
   OrderIdRoute: typeof OrderIdRoute
 }
 
@@ -284,11 +334,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/staff': {
       id: '/staff'
       path: '/staff'
       fullPath: '/staff'
       preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/order/$id': {
@@ -310,6 +374,13 @@ declare module '@tanstack/react-router' {
       path: '/audit'
       fullPath: '/staff/audit'
       preLoaderRoute: typeof StaffAuditRouteImport
+      parentRoute: typeof StaffRoute
+    }
+    '/staff/bulk-pricing': {
+      id: '/staff/bulk-pricing'
+      path: '/bulk-pricing'
+      fullPath: '/staff/bulk-pricing'
+      preLoaderRoute: typeof StaffBulkPricingRouteImport
       parentRoute: typeof StaffRoute
     }
     '/staff/discounts': {
@@ -354,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffPriorityRouteImport
       parentRoute: typeof StaffRoute
     }
+    '/staff/tips': {
+      id: '/staff/tips'
+      path: '/tips'
+      fullPath: '/staff/tips'
+      preLoaderRoute: typeof StaffTipsRouteImport
+      parentRoute: typeof StaffRoute
+    }
     '/staff/users': {
       id: '/staff/users'
       path: '/users'
@@ -366,24 +444,28 @@ declare module '@tanstack/react-router' {
 
 interface StaffRouteChildren {
   StaffAuditRoute: typeof StaffAuditRoute
+  StaffBulkPricingRoute: typeof StaffBulkPricingRoute
   StaffDiscountsRoute: typeof StaffDiscountsRoute
   StaffMenuRoute: typeof StaffMenuRoute
   StaffMessagesRoute: typeof StaffMessagesRoute
   StaffOrdersRoute: typeof StaffOrdersRoute
   StaffPandaRoute: typeof StaffPandaRoute
   StaffPriorityRoute: typeof StaffPriorityRoute
+  StaffTipsRoute: typeof StaffTipsRoute
   StaffUsersRoute: typeof StaffUsersRoute
   StaffIndexRoute: typeof StaffIndexRoute
 }
 
 const StaffRouteChildren: StaffRouteChildren = {
   StaffAuditRoute: StaffAuditRoute,
+  StaffBulkPricingRoute: StaffBulkPricingRoute,
   StaffDiscountsRoute: StaffDiscountsRoute,
   StaffMenuRoute: StaffMenuRoute,
   StaffMessagesRoute: StaffMessagesRoute,
   StaffOrdersRoute: StaffOrdersRoute,
   StaffPandaRoute: StaffPandaRoute,
   StaffPriorityRoute: StaffPriorityRoute,
+  StaffTipsRoute: StaffTipsRoute,
   StaffUsersRoute: StaffUsersRoute,
   StaffIndexRoute: StaffIndexRoute,
 }
@@ -397,7 +479,9 @@ const rootRouteChildren: RootRouteChildren = {
   HistoryRoute: HistoryRoute,
   MeRoute: MeRoute,
   MenuRoute: MenuRoute,
+  PrivacyRoute: PrivacyRoute,
   StaffRoute: StaffRouteWithChildren,
+  TermsRoute: TermsRoute,
   OrderIdRoute: OrderIdRoute,
 }
 export const routeTree = rootRouteImport
