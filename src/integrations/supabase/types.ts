@@ -14,6 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
+      bulk_service_eligible_chefs: {
+        Row: {
+          created_at: string
+          id: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      bulk_service_fees: {
+        Row: {
+          chef_id: string
+          created_at: string
+          fee_message: string | null
+          fee_type: string
+          fee_value: number
+          id: string
+          is_active: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          chef_id: string
+          created_at?: string
+          fee_message?: string | null
+          fee_type: string
+          fee_value: number
+          id?: string
+          is_active?: boolean
+          updated_at?: string
+        }
+        Update: {
+          chef_id?: string
+          created_at?: string
+          fee_message?: string | null
+          fee_type?: string
+          fee_value?: number
+          id?: string
+          is_active?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       chef_discounts: {
         Row: {
           code: string | null
@@ -29,6 +82,7 @@ export type Database = {
           updated_at: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           created_at?: string
@@ -71,6 +125,7 @@ export type Database = {
           tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -106,6 +161,7 @@ export type Database = {
           ip: string | null
           last_sent_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -137,6 +193,7 @@ export type Database = {
           updated_at: string
           used_order_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           discount_id: string
@@ -191,6 +248,7 @@ export type Database = {
           uses_remaining: number
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -247,6 +305,7 @@ export type Database = {
           username: string
           username_key: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -281,13 +340,13 @@ export type Database = {
           id: string
           image_url: string | null
           is_active: boolean
-          low_stock_threshold: number
           name: string
           owner_id: string | null
           price_bs: number
           stock: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["food_category"]
           created_at?: string
@@ -295,7 +354,6 @@ export type Database = {
           id?: string
           image_url?: string | null
           is_active?: boolean
-          low_stock_threshold?: number
           name: string
           owner_id?: string | null
           price_bs: number
@@ -309,7 +367,6 @@ export type Database = {
           id?: string
           image_url?: string | null
           is_active?: boolean
-          low_stock_threshold?: number
           name?: string
           owner_id?: string | null
           price_bs?: number
@@ -320,6 +377,8 @@ export type Database = {
       }
       order_fulfillments: {
         Row: {
+          bulk_service_fee_bs: number
+          bulk_service_fee_label: string | null
           cancel_reason: string | null
           chef_id: string | null
           created_at: string
@@ -335,7 +394,10 @@ export type Database = {
           total_bs: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
+          bulk_service_fee_bs?: number
+          bulk_service_fee_label?: string | null
           cancel_reason?: string | null
           chef_id?: string | null
           created_at?: string
@@ -352,6 +414,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          bulk_service_fee_bs?: number
+          bulk_service_fee_label?: string | null
           cancel_reason?: string | null
           chef_id?: string | null
           created_at?: string
@@ -391,6 +455,7 @@ export type Database = {
           subtotal_bs: number
           unit_price_bs: number
         }
+        ComputedFields: never
         Insert: {
           discount_bs?: number
           discount_id?: string | null
@@ -441,41 +506,6 @@ export type Database = {
           },
         ]
       }
-      order_message_reads: {
-        Row: {
-          created_at: string
-          id: string
-          last_read_at: string
-          order_id: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          last_read_at?: string
-          order_id: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          last_read_at?: string
-          order_id?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "order_message_reads_order_id_fkey"
-            columns: ["order_id"]
-            isOneToOne: false
-            referencedRelation: "orders"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       order_messages: {
         Row: {
           author_name: string
@@ -485,6 +515,7 @@ export type Database = {
           order_id: string
           sender_kind: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           body: string
@@ -531,6 +562,7 @@ export type Database = {
           updated_at: string
           verified_discord_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cancel_reason?: string | null
           created_at?: string
@@ -586,17 +618,18 @@ export type Database = {
           actor_user_id: string | null
           created_at: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           target_id: string | null
           target_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email?: string | null
           actor_user_id?: string | null
           created_at?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           target_id?: string | null
           target_type?: string | null
         }
@@ -606,7 +639,7 @@ export type Database = {
           actor_user_id?: string | null
           created_at?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           target_id?: string | null
           target_type?: string | null
         }
@@ -622,6 +655,7 @@ export type Database = {
           owner_id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -650,6 +684,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -666,50 +701,6 @@ export type Database = {
         }
         Relationships: []
       }
-      stock_alerts: {
-        Row: {
-          created_at: string
-          id: string
-          item_name: string
-          menu_item_id: string
-          owner_id: string | null
-          resolved_at: string | null
-          stock: number
-          threshold: number
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          item_name: string
-          menu_item_id: string
-          owner_id?: string | null
-          resolved_at?: string | null
-          stock: number
-          threshold: number
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          item_name?: string
-          menu_item_id?: string
-          owner_id?: string | null
-          resolved_at?: string | null
-          stock?: number
-          threshold?: number
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "stock_alerts_menu_item_id_fkey"
-            columns: ["menu_item_id"]
-            isOneToOne: false
-            referencedRelation: "menu_items"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       user_roles: {
         Row: {
           created_at: string
@@ -718,6 +709,7 @@ export type Database = {
           source: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -742,6 +734,7 @@ export type Database = {
           last_seen_at: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           discord_id: string
@@ -763,17 +756,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      ack_member_rewards: {
-        Args: { _milestone: number; _username: string }
-        Returns: undefined
-      }
       cancel_fulfillment: {
         Args: { _fulfillment_id: string; _reason: string }
         Returns: undefined
-      }
-      claim_expired_discount: {
-        Args: { _discount_id: string; _username: string }
-        Returns: string
       }
       ensure_member: { Args: { _username: string }; Returns: string }
       get_member_profile: {
@@ -847,50 +832,6 @@ export type Database = {
           total_bs: number
         }[]
       }
-      get_priority_levels: {
-        Args: never
-        Returns: {
-          chef_username: string
-          color: string
-          is_admin: boolean
-          name: string
-          owner_id: string
-          price_bs: number
-          tier: string
-        }[]
-      }
-      get_public_chefs: {
-        Args: never
-        Returns: {
-          first_item_at: string
-          is_admin: boolean
-          item_count: number
-          owner_id: string
-          username: string
-        }[]
-      }
-      get_public_discounts: {
-        Args: never
-        Returns: {
-          chef_username: string
-          code: string
-          discount_type: string
-          ends_at: string
-          id: string
-          is_admin: boolean
-          is_automatic: boolean
-          name: string
-          owner_id: string
-          value: number
-        }[]
-      }
-      get_unseen_member_rewards: {
-        Args: { _username: string }
-        Returns: {
-          milestone: number
-          rewards: Json
-        }[]
-      }
       grant_panda_rewards: { Args: { _member_id: string }; Returns: undefined }
       has_role: {
         Args: {
@@ -899,53 +840,40 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_bulk_service_chef: { Args: { p_chef_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
-      list_claimable_expired_discounts: {
-        Args: { _username: string }
-        Returns: {
-          chef_username: string
-          claimed: boolean
-          claims_left: number
-          code: string
-          discount_type: string
-          ended_at: string
-          id: string
-          name: string
-          value: number
-        }[]
-      }
-      mark_bs_payout_paid: {
-        Args: { _paid: boolean; _reward_id: string }
-        Returns: undefined
-      }
       member_reward_priority: { Args: { _member_id: string }; Returns: string }
-      place_order: {
-        Args: {
-          _discord_username: string
-          _note: string
-          _items: Json
-          _verified_discord_id?: string
-          _promo_code?: string
-          _priority?: Json
-        }
-        Returns: string
-      }
+      place_order:
+        | {
+            Args: {
+              _discord_username: string
+              _items: Json
+              _note?: string
+              _priority?: Json
+              _promo_code?: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              _discord_username: string
+              _items: Json
+              _note: string
+              _priority?: Json
+              _promo_code?: string
+              _verified_discord_id?: string
+            }
+            Returns: string
+          }
       post_order_message: {
         Args: { _author_name: string; _body: string; _order_id: string }
         Returns: string
       }
       preview_order_total: {
-        Args: {
-          _items: Json
-          _priority?: Json
-          _promo_code?: string
-          _username?: string
-        }
+        Args: { _items: Json; _promo_code?: string }
         Returns: {
-          applied_label: string
           discount_bs: number
           discounts: Json
-          priority_bs: number
           subtotal_bs: number
           total_bs: number
         }[]
@@ -976,12 +904,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1005,11 +933,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1030,11 +958,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1055,11 +983,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1072,11 +1000,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
