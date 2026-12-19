@@ -904,7 +904,7 @@ function ExpiredClaims({ username }: { username: string }) {
     claimed: boolean;
     claims_left: number;
   }> = [];
-  const claimsLeft = 0;
+  const claimsLeft: number = 0;
 
   return (
     <Card>

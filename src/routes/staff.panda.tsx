@@ -1161,11 +1161,8 @@ function PandaPage() {
         audio: false,
         // @ts-expect-error — Chrome extension of getDisplayMedia options
         preferCurrentTab: false,
-        // @ts-expect-error
         selfBrowserSurface: "exclude",
-        // @ts-expect-error
         surfaceSwitching: "include",
-        // @ts-expect-error
         systemAudio: "exclude",
       });
       const video = document.createElement("video");
@@ -1232,11 +1229,8 @@ function PandaPage() {
         audio: false,
         // @ts-expect-error Chrome options
         preferCurrentTab: false,
-        // @ts-expect-error
         selfBrowserSurface: "exclude",
-        // @ts-expect-error
         surfaceSwitching: "include",
-        // @ts-expect-error
         systemAudio: "exclude",
       });
 

@@ -427,9 +427,9 @@ function isBogusMenuName(name: string): boolean {
   return false;
 }
 
-async function ownItem(ctx: SkippeContext, id: string) {
+async function ownItem(ctx: SkippeContext, id: string): Promise<{ id: string; name: string; owner_id: string | null } | null> {
   const key = `ownItem:${id}`;
-  const hit = cacheGet<ReturnType<typeof ownItem> extends Promise<infer R> ? R : never>(ctx, key);
+  const hit = cacheGet<{ id: string; name: string; owner_id: string | null } | null>(ctx, key);
   if (hit !== undefined) return hit;
 
   const { data } = await ctx.supabase.from("menu_items").select("id,name,owner_id").eq("id", id).maybeSingle();
@@ -3442,6 +3442,7 @@ export async function runSkippeTurn(args: {
     if (instant) {
       return {
         reply: instant.reply,
+        thinking: "",
         runs: instant.runs,
         model: args.model,
       };

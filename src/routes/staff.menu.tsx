@@ -67,7 +67,7 @@ const emptyItem: Partial<Item> = {
 };
 
 /** Skippe creates at B$0 — treat zero-price items as Skippe-stocked. */
-function isSkippeStocked(item: Item): boolean {
+function isSkippeStocked(item: Pick<Item, "price_bs">): boolean {
   return item.price_bs <= 0;
 }
 

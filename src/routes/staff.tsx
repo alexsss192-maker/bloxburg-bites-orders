@@ -188,13 +188,14 @@ function StaffLayout() {
     }
 
     let cancelled = false;
+    const userId = session.userId;
 
     async function loadRoles() {
       setRolesReady(false);
 
       try {
         // sessionStorage cache (15 min) — avoids user_roles DB on every staff nav.
-        const cacheKey = `pb_staff_roles_${session.userId}`;
+        const cacheKey = `pb_staff_roles_${userId}`;
         let roles: {
           isAdmin?: boolean;
           isChef?: boolean;

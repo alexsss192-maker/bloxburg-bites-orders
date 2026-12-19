@@ -6,10 +6,12 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import {
   useEffect,
   useState,
+  useMemo,
   type ReactNode,
   type ComponentType,
 } from "react";
@@ -79,12 +81,10 @@ function levelStyles(level: BugDiagnosis["level"] | null, isSecurity: boolean) {
 }
 
 function ErrorComponent({
-  error,
+  error: caughtError,
   reset,
-}: {
-  error: Error;
-  reset: () => void;
-}) {
+}: ErrorComponentProps) {
+  const error = useMemo(() => caughtError instanceof Error ? caughtError : new Error(String(caughtError)), [caughtError]);
   console.error(error);
 
   const router = useRouter();

@@ -1141,7 +1141,7 @@ export function diagnoseSecurityRisk(
   const related = hits.slice(1, 5).map((h) => h.ruleId);
 
   const sqlHints = topRule.sqlHints
-    ? resolve(topRule.sqlHints, ctx)
+    ? (typeof topRule.sqlHints === "function" ? topRule.sqlHints(ctx) : topRule.sqlHints)
     : undefined;
 
   return {

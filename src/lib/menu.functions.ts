@@ -240,6 +240,7 @@ export const getOrder = createServerFn({ method: "GET" })
       total_bs: number;
       status: string;
       created_at: string;
+      cancel_reason?: string | null;
       items: Array<{ item_name: string; quantity: number; unit_price_bs: number }>;
       fulfillments: Array<{
         status: string;
@@ -494,7 +495,7 @@ export const listOrders = createServerFn({ method: "GET" })
         .order("created_at", { ascending: false })
         .limit(120);
       if (!fulMine.error && fulMine.data) {
-        for (const row of fulMine.data as Array<{ order_id: string }>) {
+        for (const row of fulMine.data as unknown as Array<{ order_id: string }>) {
           if (row.order_id) allowedOrderIds.add(row.order_id);
         }
       }
@@ -504,7 +505,7 @@ export const listOrders = createServerFn({ method: "GET" })
         .eq("owner_id", context.userId)
         .limit(200);
       if (!itemsMine.error && itemsMine.data) {
-        for (const row of itemsMine.data as Array<{ order_id: string }>) {
+        for (const row of itemsMine.data as unknown as Array<{ order_id: string }>) {
           if (row.order_id) allowedOrderIds.add(row.order_id);
         }
       }
