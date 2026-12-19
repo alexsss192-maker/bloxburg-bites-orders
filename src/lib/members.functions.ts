@@ -154,8 +154,7 @@ export const getPriorityLevels = createServerFn({ method: "GET" }).handler(async
 
     const ownerIds = Array.from(new Set(list.map((r) => r.owner_id)));
     const { data: profiles } = await supabase
-      .from("staff_profiles" as never)
-      .select("user_id, username")
+      .rpc("get_public_staff_usernames")
       .in("user_id", ownerIds);
 
     const nameByOwner = new Map<string, string>();

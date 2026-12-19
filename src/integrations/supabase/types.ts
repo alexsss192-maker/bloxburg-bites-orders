@@ -832,6 +832,13 @@ export type Database = {
           total_bs: number
         }[]
       }
+      get_public_staff_usernames: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          user_id: string
+          username: string
+        }[]
+      }
       grant_panda_rewards: { Args: { _member_id: string }; Returns: undefined }
       has_role: {
         Args: {

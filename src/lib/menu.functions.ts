@@ -74,8 +74,7 @@ export const getPublicChefs = createServerFn({ method: "GET" }).handler(async ()
         .not("owner_id", "is", null)
         .order("created_at", { ascending: true }),
       supabase
-        .from("staff_profiles" as any)
-        .select("user_id,username"),
+        .rpc("get_public_staff_usernames"),
     ]);
 
   if (menuError) throw new Error(menuError.message);
@@ -159,8 +158,7 @@ export const getPublicDeals = createServerFn({ method: "GET" }).handler(async ()
         .or("ends_at.is.null,ends_at.gt." + new Date().toISOString())
         .order("created_at", { ascending: true }),
       supabase
-        .from("staff_profiles" as any)
-        .select("user_id,username"),
+        .rpc("get_public_staff_usernames"),
     ]);
 
   if (discountsError) throw new Error(discountsError.message);

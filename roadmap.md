@@ -1,6 +1,6 @@
 # Current tasks
 
-- [x] Reset Alex's requested password and preserve admin access.
-- [x] Verify staff sign-in and admin management access.
-- [x] Resolve the reported TypeScript errors and confirm a clean check.
-- [x] Apply the required package security update.
+- [x] Remove unrestricted public access to staff profiles.
+- [x] Preserve public chef names through a limited lookup.
+- [x] Verify anonymous access and customer menu loading.
+- [x] Mark only the selected security finding as fixed.
